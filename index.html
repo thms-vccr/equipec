@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Bienvenue</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: url('index.jpg') center/cover no-repeat;
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(0,0,0,0.6);
+            padding: 40px;
+            border-radius: 15px;
+        }
+
+        input[type="password"] {
+            padding: 10px;
+            font-size: 18px;
+            border-radius: 8px;
+            border: none;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            margin-left: 10px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            background-color: #4af;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Accès au Site</h1>
+    <p>Veuillez entrer le mot de passe pour continuer :</p>
+    <input type="password" id="pwd" placeholder="Mot de passe">
+    <button onclick="checkPassword()">Entrer</button>
+</div>
+
+<script>
+    const password = "VERT"; // mot de passe (majuscule/minuscule autorisé)
+
+    function checkPassword() {
+        const input = document.getElementById("pwd").value;
+        if(input.toLowerCase() === password.toLowerCase()) {
+            window.location.href = "hall.html";
+        } else {
+            alert("❌ Mot de passe incorrect !");
+            document.getElementById("pwd").value = "";
+        }
+    }
+
+    // possibilité d'appuyer sur "Entrée" au lieu du bouton
+    document.getElementById("pwd").addEventListener("keypress", function(e) {
+        if(e.key === "Enter") {
+            checkPassword();
+        }
+    });
+</script>
+
+</body>
+</html>
